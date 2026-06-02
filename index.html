@@ -5,40 +5,201 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes Analyses Linéaires</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background-color: #f5f6fa; color: #2f3640; margin: 0; padding: 20px; }
-        header { text-align: center; padding: 30px; background: #2c3e50; color: white; border-radius: 12px; margin-bottom: 30px; }
-        header h1 { margin: 0; }
-        .form-ajout { max-width: 800px; margin: 0 auto 30px auto; background: white; padding: 20px; border-radius: 12px; display: flex; gap: 15px; align-items: flex-end; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
-        .form-group input { padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; }
-        .btn-creer { background-color: #3498db; color: white; border: none; padding: 11px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        .container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-        .analyse-card { background: white; padding: 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid #bdc3c7; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        .analyse-card.has-file { border-left-color: #2ecc71; }
-        .info h2 { margin: 0; font-size: 1.2rem; color: #2c3e50; }
-        .info p { margin: 5px 0 0 0; color: #7f8c8d; font-style: italic; }
-        .actions { display: flex; gap: 10px; align-items: center; }
-        .btn-upload { background-color: #34495e; color: white; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold; }
-        .btn-view { background-color: #2ecc71; color: white; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; font-size: 0.85rem; display: none; }
-        .btn-suppr { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 1.2rem; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f5f6fa; 
+            color: #2f3640; 
+            margin: 0; 
+            padding: 20px; 
+        }
+        header { 
+            text-align: center; 
+            padding: 40px 20px; 
+            background: linear-gradient(135deg, #2c3e50, #34495e); 
+            color: white; 
+            border-radius: 12px; 
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-size: 2.2rem; }
+        header p { margin: 10px 0 0 0; opacity: 0.9; font-size: 1.1rem; }
+        
+        /* Formulaire d'ajout */
+        .form-ajout {
+            max-width: 850px;
+            margin: 0 auto 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+        .form-group.num { flex: 0 0 100px; } /* Plus petit pour le numéro */
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #34495e;
+        }
+        .form-group input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .btn-creer {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-creer:hover { background-color: #2980b9; }
+
+        /* Barre de recherche */
+        .barre-recherche-container {
+            max-width: 850px;
+            margin: 0 auto 30px auto;
+        }
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #34495e;
+            border-radius: 30px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus {
+            border-color: #3498db;
+        }
+
+        /* Container des cartes */
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 16px; 
+        }
+        .analyse-card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-left: 5px solid #bdc3c7;
+            transition: all 0.2s;
+        }
+        .analyse-card.has-file {
+            border-left-color: #2ecc71;
+        }
+        .info { display: flex; align-items: center; gap: 20px; }
+        .info .numero-badge {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .info h2 { 
+            margin: 0; 
+            font-size: 1.25rem; 
+            color: #2c3e50;
+        }
+        .info p {
+            margin: 6px 0 0 0;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-upload {
+            background-color: #34495e;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: none;
+        }
+        .btn-upload:hover { background-color: #2c3e50; }
+        .btn-view { 
+            background-color: #2ecc71; 
+            color: white; 
+            text-decoration: none; 
+            padding: 10px 20px; 
+            border-radius: 6px; 
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: none;
+        }
+        .btn-view:hover { background-color: #27ae60; }
+        .btn-suppr {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px 10px;
+        }
         input[type="file"] { display: none; }
+        @media (max-width: 700px) {
+            .form-ajout { flex-direction: column; align-items: stretch; }
+            .form-group.num { flex: 1; }
+            .analyse-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .info { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .actions { width: 100%; justify-content: space-between; }
+        }
     </style>
 </head>
 <body>
 
     <header>
         <h1>Mes Analyses Linéaires 📚</h1>
-        <p>Crée tes espaces et ajoute tes fichiers PDF</p>
+        <p>Gère tes textes et retrouve-les instantanément grâce à la recherche</p>
     </header>
 
     <div class="form-ajout">
-        <div class="form-group">
-            <input type="text" id="auteur" placeholder="Auteur (Ex: Colette)">
+        <div class="form-group num">
+            <label for="numero">N°</label>
+            <input type="text" id="numero" placeholder="Ex: 1">
         </div>
         <div class="form-group">
-            <input type="text" id="oeuvre" placeholder="Œuvre (Ex: Sido)">
+            <label for="auteur">Auteur</label>
+            <input type="text" id="auteur" placeholder="Ex: Colette">
+        </div>
+        <div class="form-group">
+            <label for="oeuvre">Titre / Extrait</label>
+            <input type="text" id="oeuvre" placeholder="Ex: Sido, Le Joueur de flûte">
         </div>
         <button class="btn-creer" onclick="creerNouvelleOeuvre()">Ajouter l'espace</button>
+    </div>
+
+    <div class="barre-recherche-container">
+        <input type="text" id="barreRecherche" class="search-input" placeholder="🔍 Rechercher par auteur, titre ou numéro d'analyse..." oninput="filtrerAnalyses()">
     </div>
 
     <div class="container" id="liste-analyses"></div>
@@ -51,20 +212,35 @@
         }
 
         function creerNouvelleOeuvre() {
-            const auteur = document.getElementById('auteur').value.trim();
-            const oeuvre = document.getElementById('oeuvre').value.trim();
+            const numeroInput = document.getElementById('numero');
+            const auteurInput = document.getElementById('auteur');
+            const oeuvreInput = document.getElementById('oeuvre');
+
+            const numero = numeroInput.value.trim();
+            const auteur = auteurInput.value.trim();
+            const oeuvre = oeuvreInput.value.trim();
 
             if (!auteur || !oeuvre) {
-                alert("Remplis le nom de l'auteur et de l'œuvre !");
+                alert("Merci de remplir au moins le nom de l'auteur et de l'œuvre.");
                 return;
             }
 
             const id = "id_" + Date.now();
-            oeuvres.push({ id: id, auteur: auteur, oeuvre: oeuvre, pdfData: "" });
+            // On enregistre aussi le numéro s'il y en a un, sinon on met "-"
+            const nouvelleOeuvre = { 
+                id: id, 
+                numero: numero || "-", 
+                auteur: auteur, 
+                oeuvre: oeuvre, 
+                pdfData: "" 
+            };
+
+            oeuvres.push(nouvelleOeuvre);
             sauvegarderDonnees();
 
-            document.getElementById('auteur').value = '';
-            document.getElementById('oeuvre').value = '';
+            numeroInput.value = '';
+            auteurInput.value = '';
+            oeuvreInput.value = '';
             afficherToutesLesOeuvres();
         }
 
@@ -73,18 +249,25 @@
             container.innerHTML = '';
 
             if (oeuvres.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:#7f8c8d;">Aucune œuvre. Utilise le formulaire ci-dessus !</p>`;
+                container.innerHTML = `<p style="text-align:center; color:#7f8c8d; font-style:italic;">Aucune œuvre ajoutée pour le moment.</p>`;
                 return;
             }
 
             oeuvres.forEach(item => {
                 const card = document.createElement('div');
-                card.className = 'analyse-card ' + (item.pdfData ? 'has-file' : '');
+                card.className = 'analyse-card';
                 card.id = 'card-' + item.id;
+                
+                const hasFile = item.pdfData ? 'has-file' : '';
+                if(hasFile) card.classList.add('has-file');
+
                 card.innerHTML = `
                     <div class="info">
-                        <h2>${item.oeuvre}</h2>
-                        <p>${item.auteur}</p>
+                        <div class="numero-badge">N° ${item.numero}</div>
+                        <div>
+                            <h2>${item.oeuvre}</h2>
+                            <p>${item.auteur}</p>
+                        </div>
                     </div>
                     <div class="actions">
                         <label class="btn-upload">
@@ -96,6 +279,31 @@
                     </div>
                 `;
                 container.appendChild(card);
+            });
+            
+            // Relancer le filtre au cas où il y avait du texte dans la recherche
+            filtrerAnalyses();
+        }
+
+        // FONCTION DE RECHERCHE ULTRA-RAPIDE
+        function filtrerAnalyses() {
+            const saisie = document.getElementById('barreRecherche').value.toLowerCase();
+            
+            oeuvres.forEach(item => {
+                const card = document.getElementById('card-' + item.id);
+                if (!card) return;
+
+                // On récupère toutes les infos à tester
+                const texteAuteur = item.auteur.toLowerCase();
+                const texteOeuvre = item.oeuvre.toLowerCase();
+                const texteNumero = item.numero.toLowerCase();
+
+                // Si le mot tapé est présent dans l'un des trois, on affiche la carte, sinon on la cache
+                if (texteAuteur.includes(saisie) || texteOeuvre.includes(saisie) || texteNumero.includes(saisie)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
             });
         }
 
@@ -116,7 +324,7 @@
         }
 
         function supprimerOeuvre(id) {
-            if (confirm("Supprimer cet espace ?")) {
+            if (confirm("Voulez-vous vraiment supprimer cet espace ?")) {
                 oeuvres = oeuvres.filter(item => item.id !== id);
                 sauvegarderDonnees();
                 afficherToutesLesOeuvres();
